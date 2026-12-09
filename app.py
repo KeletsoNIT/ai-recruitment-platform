@@ -4,6 +4,10 @@ import os
 
 load_dotenv()
 
+# Initialise application database
+from database.init_db import create_tables
+create_tables()
+
 api_key = os.getenv("GOOGLE_API_KEY")
 import streamlit as st
 from database.vacancy_repo import get_all_vacancies, get_vacancy
